@@ -12,6 +12,10 @@ rl.on('line', (command => {
   if (command === 'exit') {
   rl.close()
   }
+  else if (command.startsWith('echo')) {
+    console.log(command.slice(5))
+    rl.prompt()
+  }
   else {
       console.log(`${command}: command not found`)
   rl.prompt()
